@@ -120,7 +120,7 @@ export function MobileProtectionOverlay({
               height={25}
               className="h-6 w-auto object-contain"
             />
-            <span className="rounded-full border border-[var(--zapp-orange)]/45 bg-[var(--zapp-orange)]/15 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-[var(--zapp-yellow)]">
+            <span className="whitespace-nowrap rounded-full border border-[var(--zapp-orange)]/45 bg-[var(--zapp-orange)]/15 px-2.5 py-1 font-mono text-[9px] font-semibold uppercase tracking-[0.06em] text-[var(--zapp-yellow)] sm:px-3 sm:text-[10px] sm:tracking-wider">
               DEVELOPER&apos;S SPECIAL REQUEST ❤️
             </span>
           </div>

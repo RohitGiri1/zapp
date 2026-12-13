@@ -100,7 +100,7 @@ export function HeroSection() {
               Explore the Vision
             </Button>
 
-            <span className="font-mono text-xs text-[var(--color-text-muted)] sm:pl-2">
+            <span className="font-mono text-[11px] text-[var(--color-text-muted)] sm:pl-2 sm:text-xs">
               Ludhiana Flagship · 8-Chapter Interactive Deck
             </span>
           </div>

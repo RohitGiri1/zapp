@@ -62,12 +62,12 @@ export function SectionHeading({
       ].join(' ')}
     >
       {(eyebrow || chapterNumber) && (
-        <div className="inline-flex items-center gap-2.5 rounded-full border border-[var(--color-border-subtle)] bg-[var(--color-surface)]/80 px-3.5 py-1.5">
+        <div className="inline-flex max-w-full items-center gap-2 rounded-2xl border border-[var(--color-border-subtle)] bg-[var(--color-surface)]/80 px-3 py-1.5 sm:gap-2.5 sm:rounded-full sm:px-3.5">
           <span
-            className={`h-2 w-2 rounded-full ${DOT_MAP[accentColor]}`}
+            className={`h-2 w-2 shrink-0 rounded-full ${DOT_MAP[accentColor]}`}
             aria-hidden="true"
           />
-          <span className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[var(--color-text-secondary)]">
+          <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.09em] text-[var(--color-text-secondary)] sm:text-xs sm:tracking-[0.14em]">
             {chapterNumber ? `${chapterNumber} · ` : ''}
             {eyebrow}
           </span>

@@ -153,7 +153,7 @@ export function BigIdeaSection() {
                     <QrCode className="h-5 w-5 text-white" aria-hidden="true" />
                   </div>
                 </div>
-                <div className="mt-4 flex items-center justify-between border-t border-white/20 pt-2.5 font-mono text-[10px] text-white/90">
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-1 border-t border-white/20 pt-2.5 font-mono text-[9px] text-white/90 sm:text-[10px]">
                   <span>WALLET · REWARDS · QR</span>
                   <span>iOS &amp; ANDROID</span>
                 </div>

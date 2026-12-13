@@ -223,7 +223,13 @@ export function RepeatVisitSection() {
                 const isSelected = idx === activeStageIdx;
 
                 return (
-                  <div key={stage.id} className="relative flex items-center gap-2">
+                  <div
+                    key={stage.id}
+                    className={[
+                      'relative flex items-center gap-2',
+                      idx === CYCLE_STAGES.length - 1 ? 'col-span-2 sm:col-span-1' : '',
+                    ].join(' ')}
+                  >
                     <button
                       type="button"
                       onClick={() => setActiveStageIdx(idx)}
