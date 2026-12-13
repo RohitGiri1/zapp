@@ -1,0 +1,78 @@
+/* ==========================================================================
+   ZAPP INDIA — CENTRALIZED DESIGN TOKENS
+   Grounded in the official zappindia.in identity (#8E20CA, #4C1873, #121147,
+   #2088C8, #FFB800) fused with an adventure-tech dark presentation palette.
+   ========================================================================== */
+
+:root {
+  color-scheme: dark;
+
+  /* --- Tier 1: Brand & Surface Palette --- */
+  --zapp-bg-abyss: #070815;
+  --zapp-bg-navy: #0d0e26;
+  --zapp-bg-brand-navy: #121147;
+  --zapp-surface-1: #13152d;
+  --zapp-surface-2: #1a1d3b;
+  --zapp-surface-charcoal: #222334;
+
+  /* Official ZAPP brand colors + energetic accents */
+  --zapp-purple: #8e20ca;
+  --zapp-purple-bright: #a842e3;
+  --zapp-purple-deep: #4c1873;
+  --zapp-indigo: #3d1680;
+  --zapp-cyan: #2088c8;
+  --zapp-orange: #ff6b1a;
+  --zapp-orange-soft: #ff8c47;
+  --zapp-yellow: #ffb800;
+  --zapp-white: #ffffff;
+
+  /* --- Tier 2: Semantic Tokens --- */
+  --color-canvas: var(--zapp-bg-abyss);
+  --color-canvas-elevated: var(--zapp-bg-navy);
+  --color-surface: var(--zapp-surface-1);
+  --color-surface-hover: var(--zapp-surface-2);
+
+  --color-text-primary: #ffffff;
+  --color-text-secondary: #c9cbe2;
+  --color-text-muted: #9397b8;
+
+  --color-accent-primary: var(--zapp-orange);
+  --color-accent-secondary: var(--zapp-purple);
+  --color-accent-highlight: var(--zapp-yellow);
+  --color-accent-cyan: var(--zapp-cyan);
+
+  --color-border-subtle: rgba(255, 255, 255, 0.1);
+  --color-border-strong: rgba(255, 255, 255, 0.2);
+  --color-border-brand: rgba(142, 32, 202, 0.45);
+
+  /* --- Tier 3: Typography Tokens --- */
+  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Fluid scale (max <= 2.5x min for WCAG 1.4.4 zoom safety) */
+  --text-hero: clamp(2.125rem, 1.25rem + 4.2vw, 4.5rem);
+  --text-section: clamp(1.625rem, 1.15rem + 2.2vw, 3rem);
+  --text-card-title: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+  --text-body-lg: clamp(1rem, 0.94rem + 0.3vw, 1.1875rem);
+  --text-body: 1rem;
+  --text-caption: 0.8125rem;
+
+  /* --- Tier 4: Radii, Spacing & Motion --- */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.875rem;
+  --radius-lg: 1.25rem;
+  --radius-pill: 9999px;
+
+  --header-height: 4rem;
+  --section-py: clamp(4rem, 3rem + 4vw, 6.5rem);
+  --container-px: clamp(1rem, 0.75rem + 1.5vw, 2rem);
+
+  --shadow-card: 0 18px 40px -20px rgba(0, 0, 0, 0.75);
+  --shadow-glow-orange: 0 12px 32px -10px rgba(255, 107, 26, 0.45);
+  --shadow-glow-purple: 0 12px 32px -10px rgba(142, 32, 202, 0.45);
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 180ms;
+  --duration-base: 280ms;
+}

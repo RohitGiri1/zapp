@@ -1,0 +1,187 @@
+@import "tailwindcss";
+@import "./styles/tokens.css";
+
+@theme {
+  --font-display: var(--font-display);
+  --font-sans: var(--font-body);
+  --font-mono: var(--font-mono);
+
+  --color-zapp-abyss: var(--zapp-bg-abyss);
+  --color-zapp-navy: var(--zapp-bg-navy);
+  --color-zapp-surface: var(--zapp-surface-1);
+  --color-zapp-surface-alt: var(--zapp-surface-2);
+  --color-zapp-purple: var(--zapp-purple);
+  --color-zapp-purple-deep: var(--zapp-purple-deep);
+  --color-zapp-cyan: var(--zapp-cyan);
+  --color-zapp-orange: var(--zapp-orange);
+  --color-zapp-yellow: var(--zapp-yellow);
+}
+
+@layer base {
+  html {
+    background-color: var(--color-canvas);
+    color: var(--color-text-primary);
+    font-family: var(--font-body);
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+    overflow-x: clip;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    margin: 0;
+    min-block-size: 100dvh;
+    max-width: 100%;
+    background-color: var(--color-canvas);
+    color: var(--color-text-primary);
+    font-family: var(--font-body);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  #root {
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+    letter-spacing: -0.025em;
+  }
+
+  p {
+    text-wrap: pretty;
+    overflow-wrap: break-word;
+  }
+
+  :where(a:any-link, button, [tabindex]):focus-visible {
+    outline: 3px solid var(--zapp-yellow);
+    outline-offset: 3px;
+  }
+}
+
+/* Visually hidden utility (accessible to screen readers, visible on focus) */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Native CSS Scroll-Driven Progress Bar (Progressive Enhancement) */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    @keyframes zapp-grow-progress {
+      from {
+        transform: scaleX(0);
+      }
+      to {
+        transform: scaleX(1);
+      }
+    }
+
+    .zapp-scroll-progress-native {
+      transform-origin: 0 50%;
+      animation: zapp-grow-progress auto linear;
+      animation-timeline: scroll(root block);
+    }
+  }
+}
+
+/* Navigation Drawer top-layer dialog styling (Modern Web Guidance) */
+.zapp-drawer-dialog {
+  inset: 0;
+  width: 100dvw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-text-primary);
+  overflow: hidden;
+}
+
+.zapp-drawer-dialog::backdrop {
+  background: rgba(4, 5, 14, 0.78);
+  backdrop-filter: blur(6px);
+}
+
+.zapp-drawer-panel {
+  transition:
+    transform var(--duration-base) var(--ease-out-expo),
+    opacity var(--duration-fast) ease-out;
+}
+
+@starting-style {
+  .zapp-drawer-dialog[open] .zapp-drawer-panel {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zapp-drawer-panel {
+    transition: opacity 150ms linear;
+  }
+}
+
+/* Contact Engineer native modal / mobile bottom-sheet */
+.zapp-contact-dialog {
+  inset: 0;
+  width: 100dvw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-text-primary);
+}
+
+.zapp-contact-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+.zapp-contact-dialog::backdrop {
+  background: rgba(4, 5, 14, 0.8);
+  backdrop-filter: blur(8px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.zapp-contact-sheet {
+  transition:
+    transform var(--duration-base) var(--ease-out-expo),
+    opacity var(--duration-fast) ease-out;
+}
+
+@starting-style {
+  .zapp-contact-dialog[open] .zapp-contact-sheet {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zapp-contact-sheet {
+    transition: opacity 150ms linear;
+  }
+}
