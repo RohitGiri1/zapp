@@ -5,6 +5,7 @@ import zappLogoLight from '../../assets/zapp-logo-light.webp';
 import { ContactModalContext } from '../../context/ContactModalContext';
 import { HERO_SECTION_ID, PROPOSAL_CHAPTERS } from '../../data/proposal';
 import { useActiveChapter } from '../../hooks/useActiveChapter';
+import { useMobileExperienceProtection } from '../../hooks/useMobileExperienceProtection';
 import { useSmoothScroll } from '../../hooks/useSmoothScroll';
 import { ContactEngineerModal } from '../contact/ContactEngineerModal';
 import { WhatsAppIcon } from '../contact/WhatsAppIcon';
@@ -12,6 +13,7 @@ import { ChapterDrawer } from '../navigation/ChapterDrawer';
 import { PresentationHeader } from '../navigation/PresentationHeader';
 import { ScrollProgressBar } from '../navigation/ScrollProgressBar';
 import { ChapterProgressRail } from './ChapterProgressRail';
+import { MobileProtectionOverlay } from './MobileProtectionOverlay';
 
 export interface PresentationShellProps {
   children: ReactNode;
@@ -28,6 +30,8 @@ export function PresentationShell({ children }: PresentationShellProps) {
   const [isContactOpen, setIsContactOpen] = useState(false);
   const activeSectionId = useActiveChapter();
   const { scrollToSection } = useSmoothScroll();
+  const { showMobileProtection, dismissMobileProtection } =
+    useMobileExperienceProtection();
 
   const contactCtx = useMemo(
     () => ({ openContactModal: () => setIsContactOpen(true) }),
@@ -76,6 +80,11 @@ export function PresentationShell({ children }: PresentationShellProps) {
           <ContactEngineerModal
             isOpen={isContactOpen}
             onClose={() => setIsContactOpen(false)}
+          />
+
+          <MobileProtectionOverlay
+            isOpen={showMobileProtection}
+            onContinueAnyway={dismissMobileProtection}
           />
 
           <footer className="border-t border-white/[0.08] bg-[#050610] pb-24 pt-12 lg:pb-12">

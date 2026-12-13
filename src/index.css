@@ -185,3 +185,27 @@
     transition: opacity 150ms linear;
   }
 }
+
+/* Full-screen Mobile Experience Protection Overlay */
+.zapp-mobile-guard-dialog {
+  inset: 0;
+  width: 100dvw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: #070815;
+  color: var(--color-text-primary);
+}
+
+.zapp-mobile-guard-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+.zapp-mobile-guard-dialog::backdrop {
+  background: #070815;
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
